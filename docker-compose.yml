@@ -1,0 +1,11 @@
+services:
+  fintrack:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - fintrack-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  fintrack-data:
